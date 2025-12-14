@@ -1,0 +1,680 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yachay Ñan - Plataforma de Educación Andina</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #FFF8E7; /* Crema */
+            color: #333;
+            line-height: 1.6;
+        }
+
+        nav {
+            background: linear-gradient(135deg, #1A3A52 0%, #2D5016 100%);
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+
+        .nav-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .chakana {
+            width: 40px;
+            height: 40px;
+            background: #F4B942;
+            clip-path: polygon(50% 0%, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0% 50%, 40% 40%);
+            animation: rotate 20s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .logo h1 {
+            color: #F4B942;
+            font-size: 1.8rem;
+            font-weight: bold;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: #FFF8E7;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            cursor: pointer;
+        }
+
+        .nav-links a:hover {
+            color: #F4B942;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(26, 58, 82, 0.5), rgba(45, 80, 22, 0.6)),
+                url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><rect fill="%232D5016" width="1200" height="600"/><path fill="%231A3A52" d="M0 400 L300 300 L600 350 L900 250 L1200 300 L1200 600 L0 600 Z"/><circle fill="%23F4B942" cx="1000" cy="100" r="80" opacity="0.8"/></svg>');
+            background-size: cover;
+            background-position: center;
+            height: 600px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            position: relative;
+        }
+
+        .hero-content {
+            z-index: 2;
+            padding: 2rem;
+        }
+
+        .hero h2 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            color: #F4B942;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+        }
+
+        .cta-button {
+            background: #C1440E;
+            color: white;
+            padding: 1rem 3rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(193, 68, 14, 0.4);
+        }
+
+        .cta-button:hover {
+            background: #F4B942;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(244, 185, 66, 0.5);
+        }
+
+        /* Section Styles */
+        .section {
+            display: none; /* Oculta por defecto */
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+            animation: fadeIn 0.5s;
+        }
+
+        .section.active {
+            display: block; /* Muestra si está activo */
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .section-title {
+            text-align: center;
+            color: #1A3A52;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(to right, #F4B942, #C1440E);
+            margin: 1rem auto;
+            border-radius: 2px;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: #666;
+            font-size: 1.2rem;
+            margin-bottom: 3rem;
+        }
+
+        /* Modules Grid (formerly Communities Grid) */
+        .modules-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .module-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+        }
+
+        .module-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+        }
+
+        .module-image {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, #2D5016, #1A3A52);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            color: #F4B942;
+        }
+
+        .module-content {
+            padding: 1.5rem;
+        }
+
+        .module-content h3 {
+            color: #1A3A52;
+            margin-bottom: 0.5rem;
+            font-size: 1.5rem;
+        }
+
+        .module-content p {
+            color: #666;
+            margin-bottom: 1rem;
+        }
+
+        .badge {
+            display: inline-block;
+            background: #F4B942;
+            color: #1A3A52;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: bold;
+            margin-right: 0.5rem;
+        }
+
+        /* Lesson Detail (formerly Community Detail) */
+        .detail-header {
+            background: linear-gradient(135deg, #1A3A52, #2D5016);
+            color: white;
+            padding: 3rem 2rem;
+            border-radius: 15px;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .detail-header h2 {
+            font-size: 2.5rem;
+            color: #F4B942;
+            margin-bottom: 1rem;
+        }
+
+        .lesson-objectives {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .objective-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            border-left: 5px solid #C1440E;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+        }
+
+        .objective-card:hover {
+            border-left-color: #F4B942;
+            transform: translateX(5px);
+        }
+
+        .objective-card h4 {
+            color: #1A3A52;
+            margin-bottom: 0.5rem;
+            font-size: 1.3rem;
+        }
+
+        /* Resources Grid (formerly Calendar) */
+        .resources-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .resource-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .resource-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(to right, #F4B942, #C1440E);
+        }
+
+        .resource-date {
+            background: #F4B942;
+            color: #1A3A52;
+            padding: 0.5rem 1rem;
+            border-radius: 10px;
+            display: inline-block;
+            font-weight: bold;
+            margin-bottom: 1rem;
+        }
+
+        .resource-card h3 {
+            color: #1A3A52;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Contact Form */
+        .contact-form {
+            max-width: 600px;
+            margin: 2rem auto;
+            background: white;
+            padding: 3rem;
+            border-radius: 15px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            color: #1A3A52;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 0.8rem;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #F4B942;
+        }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, #1A3A52 0%, #2D5016 100%);
+            color: #FFF8E7;
+            padding: 2rem;
+            text-align: center;
+            margin-top: 4rem;
+        }
+
+        .footer-pattern {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 1rem;
+        }
+
+        .pattern-block {
+            width: 30px;
+            height: 30px;
+            background: #F4B942;
+        }
+
+        .pattern-block:nth-child(2) {
+            background: #C1440E;
+        }
+
+        .pattern-block:nth-child(4) {
+            background: #C1440E;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h2 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1.2rem;
+            }
+
+            .nav-links {
+                gap: 1rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="nav-content">
+            <div class="logo">
+                <div class="chakana"></div>
+                <h1>Yachay Ñan</h1>
+            </div>
+            <ul class="nav-links">
+                <li><a onclick="showSection('home')">Inicio</a></li>
+                <li><a onclick="showSection('modules')">Módulos</a></li>
+                <li><a onclick="showSection('resources')">Recursos</a></li>
+                <li><a onclick="showSection('contact')">Inscripción</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="hero" id="hero">
+        <div class="hero-content">
+            <h2>Yachay Ñan: El Camino de la Sabiduría Ancestral</h2>
+            <p>Plataforma educativa para aprender y preservar las tradiciones andinas</p>
+            <button class="cta-button" onclick="showSection('modules')">Explorar Módulos 🌱</button>
+        </div>
+    </section>
+
+    <div id="home" class="section">
+        <h2 class="section-title">Bienvenido al Aprendizaje Intercultural</h2>
+        <p class="section-subtitle">Conectando la educación moderna con la riqueza ancestral de los Andes</p>
+        
+        <div style="background: white; padding: 2rem; border-radius: 15px; margin-bottom: 2rem;">
+            <h3 style="color: #1A3A52; margin-bottom: 1rem;">¿Qué es Yachay Ñan?</h3>
+            <p style="color: #666; line-height: 1.8;">
+                Yachay Ñan significa "Camino del Conocimiento" en Kichwa. Somos una iniciativa dedicada a la
+                preservación y enseñanza de los saberes ancestrales de las comunidades andinas, ofreciendo
+                cursos y recursos sobre lengua, cosmovisión, artesanía y medicina tradicional.
+                Nuestro objetivo es el **Sumak Kawsay** (Buen Vivir): un conocimiento en armonía con la vida.
+            </p>
+        </div>
+        
+        <div style="text-align: center; margin-top: 3rem;">
+            <button class="cta-button" onclick="showSection('modules')">
+                Ver Cursos Disponibles
+            </button>
+        </div>
+    </div>
+
+    <div id="modules" class="section">
+        <h2 class="section-title">Módulos de Aprendizaje</h2>
+        <p class="section-subtitle">Conviértete en un Yachak (aprendiz) y conecta con el conocimiento andino</p>
+
+        <div class="modules-grid">
+            <div class="module-card" onclick="showSection('lesson')">
+                <div class="module-image">🏔️</div>
+                <div class="module-content">
+                    <h3>Cosmovisión Andina (Apu)</h3>
+                    <p>Entiende el cosmos, el Sumak Kawsay (Buen Vivir) y la relación con la Pachamama.</p>
+                    <span class="badge">Filosofía</span>
+                    <span class="badge">Cultura</span>
+                </div>
+            </div>
+
+            <div class="module-card" onclick="alert('Módulo de Kichwa: ¡Pronto más lecciones!')">
+                <div class="module-image">💬</div>
+                <div class="module-content">
+                    <h3>Lengua Kichwa (Rimay)</h3>
+                    <p>Aprende vocabulario, gramática básica y frases esenciales para la comunicación.</p>
+                    <span class="badge">Idioma</span>
+                    <span class="badge">Comunicación</span>
+                </div>
+            </div>
+
+            <div class="module-card" onclick="alert('Módulo de Tejido: ¡Inscripciones Abiertas!')">
+                <div class="module-image">🧶</div>
+                <div class="module-content">
+                    <h3>Artesanía y Telar (Awkay)</h3>
+                    <p>Domina el telar de cintura, los tintes naturales y los patrones simbólicos del tejido andino.</p>
+                    <span class="badge">Técnica</span>
+                    <span class="badge">Arte</span>
+                </div>
+            </div>
+
+            <div class="module-card" onclick="alert('Módulo de Medicina Ancestral: ¡Pronto!')">
+                <div class="module-image">🌿</div>
+                <div class="module-content">
+                    <h3>Medicina Ancestral (Hampi)</h3>
+                    <p>Estudia el uso de plantas medicinales, rituales de sanación y el equilibrio cuerpo-espíritu.</p>
+                    <span class="badge">Herbolaria</span>
+                    <span class="badge">Salud</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="lesson" class="section">
+        <div class="detail-header">
+            <h2>🧶 Taller: El Telar de Cintura (Módulo de Artesanía)</h2>
+            <p>Lección 1: Historia, herramientas y el montaje del telar</p>
+        </div>
+
+        <div style="background: white; padding: 2rem; border-radius: 15px; margin-bottom: 2rem;">
+            <h3 style="color: #1A3A52; margin-bottom: 1rem;">Introducción a la Técnica Awkay</h3>
+            <p style="color: #666; line-height: 1.8;">
+                El telar de cintura (Awkay) es una de las tecnologías textiles más antiguas y sostenibles de los Andes.
+                Esta lección te guiará paso a paso, desde la preparación de la lana hasta la selección del diseño. El tejido no solo crea prendas,
+                sino que también cuenta historias y preserva la memoria de nuestros antepasados Kichwa.
+            </p>
+        </div>
+
+        <h3 style="color: #1A3A52; margin: 2rem 0 1rem;">Objetivos de Aprendizaje</h3>
+        <div class="lesson-objectives">
+            <div class="objective-card">
+                <h4>✅ Dominar el Montaje</h4>
+                <p>Identificar y montar correctamente las partes esenciales del telar de cintura.</p>
+                <p style="color: #C1440E; font-weight: bold; margin-top: 1rem;">Nivel: Básico</p>
+            </div>
+
+            <div class="objective-card">
+                <h4>✅ Reconocer Fibras</h4>
+                <p>Distinguir entre la lana de alpaca, llama y oveja, y sus usos tradicionales.</p>
+                <p style="color: #C1440E; font-weight: bold; margin-top: 1rem;">Nivel: Intermedio</p>
+            </div>
+
+            <div class="objective-card">
+                <h4>✅ Patrones Simbólicos</h4>
+                <p>Interpretar y aplicar al menos tres símbolos andinos en el tejido.</p>
+                <p style="color: #C1440E; font-weight: bold; margin-top: 1rem;">Nivel: Avanzado</p>
+            </div>
+        </div>
+
+        <div style="text-align: center; margin-top: 3rem;">
+            <button class="cta-button" onclick="showSection('contact')">Inscribirme a este Módulo</button>
+        </div>
+        <div style="text-align: center; margin-top: 1rem;">
+            <a onclick="showSection('modules')" style="cursor: pointer; color: #1A3A52;">← Volver a todos los Módulos</a>
+        </div>
+    </div>
+
+    <div id="resources" class="section">
+        <h2 class="section-title">Recursos de la Sabiduría</h2>
+        <p class="section-subtitle">Webinars, documentos y eventos para profundizar tu Yachay (conocimiento)</p>
+
+        <div class="resources-grid">
+            <div class="resource-card">
+                <div class="resource-date">21 de Junio, 10:00 AM</div>
+                <h3>Webinar: El Inti Raymi Hoy</h3>
+                <p style="color: #666; margin-bottom: 1rem;">
+                    Conversatorio con el Taitas de Otavalo sobre el significado actual de la fiesta del Sol.
+                </p>
+                <span class="badge">Evento</span>
+                <span class="badge">En Vivo</span>
+            </div>
+
+            <div class="resource-card">
+                <div class="resource-date">Documento PDF</div>
+                <h3>Guía de Pronunciación Kichwa</h3>
+                <p style="color: #666; margin-bottom: 1rem;">
+                    Material descargable con fonética y ejercicios para practicar los sonidos del Kichwa.
+                </p>
+                <span class="badge">Lengua</span>
+                <span class="badge">Descarga</span>
+            </div>
+
+            <div class="resource-card">
+                <div class="resource-date">Disponible en YouTube</div>
+                <h3>Video: Plantas Medicinales Andinas</h3>
+                <p style="color: #666; margin-bottom: 1rem;">
+                    Una inmersión en la herbolaria de la Sierra, uso tradicional y principios de respeto.
+                </p>
+                <span class="badge">Video</span>
+                <span class="badge">Hampi</span>
+            </div>
+
+            <div class="resource-card">
+                <div class="resource-date">10 de Diciembre</div>
+                <h3>Taller en Vivo: Cocina Andina</h3>
+                <p style="color: #666; margin-bottom: 1rem;">
+                    Aprende a preparar la Fanesca y otros platos típicos andinos de la Sierra.
+                </p>
+                <span class="badge">Gastronomía</span>
+                <span class="badge">Evento</span>
+            </div>
+        </div>
+    </div>
+
+    <div id="contact" class="section">
+        <h2 class="section-title">Inscripción y Soporte</h2>
+        <p class="section-subtitle">Regístrate para asegurar tu cupo en nuestros talleres y módulos</p>
+
+        <form class="contact-form" onsubmit="event.preventDefault(); alert('¡Inscripción recibida! Revisa tu correo electrónico para los detalles del curso.');">
+            <div class="form-group">
+                <label>Nombre Completo *</label>
+                <input type="text" required placeholder="Tu nombre">
+            </div>
+
+            <div class="form-group">
+                <label>Correo Electrónico *</label>
+                <input type="email" required placeholder="tu@email.com">
+            </div>
+
+            <div class="form-group">
+                <label>Módulo de Interés *</label>
+                <select required>
+                    <option value="">Selecciona un módulo o taller</option>
+                    <option>Cosmovisión Andina (Apu)</option>
+                    <option>Lengua Kichwa (Rimay)</option>
+                    <option>Artesanía y Telar (Awkay)</option>
+                    <option>Medicina Ancestral (Hampi)</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Nivel Deseado</label>
+                <select>
+                    <option>Básico</option>
+                    <option>Intermedio</option>
+                    <option>Avanzado</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Mensaje Adicional / Preguntas</label>
+                <textarea rows="4" placeholder="¿Tienes experiencia previa o preguntas sobre el horario?"></textarea>
+            </div>
+
+            <button type="submit" class="cta-button" style="width: 100%;">Inscribirme Ahora</button>
+        </form>
+    </div>
+
+    <footer>
+        <div class="footer-pattern">
+            <div class="pattern-block"></div>
+            <div class="pattern-block"></div>
+            <div class="pattern-block"></div>
+            <div class="pattern-block"></div>
+        </div>
+        <p style="margin: 1rem 0;">&copy; 2024 Yachay Ñan - Educación y Sabiduría Andina</p>
+        <p>Aprendizaje en Ayni (reciprocidad) | Sumak Kawsay 🌿</p>
+    </footer>
+
+    <script>
+        function showSection(sectionId) {
+            const hero = document.getElementById('hero');
+            const sections = document.querySelectorAll('.section');
+
+            sections.forEach(section => section.classList.remove('active'));
+
+            if (sectionId === 'home') {
+                hero.style.display = 'flex';
+                document.getElementById('home').classList.add('active');
+            } else {
+                hero.style.display = 'none';
+                const targetSection = document.getElementById(sectionId);
+                if (targetSection) {
+                    targetSection.classList.add('active');
+                }
+            }
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            showSection('home');
+        });
+
+        window.onload = function() {
+            const modulesSection = document.getElementById('modules');
+            const homeSection = document.getElementById('home');
+            if (!modulesSection.classList.contains('active') && !homeSection.classList.contains('active')) {
+                showSection('home');
+            }
+        };
+    </script>
+</body>
+</html>
